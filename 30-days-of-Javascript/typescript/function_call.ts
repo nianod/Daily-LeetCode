@@ -4,6 +4,7 @@
 
 // The first time the returned function is called, it should return the same result as fn.
 // Every subsequent time it is called, it should return undefined.
+export {}
 
 type Func<T, U> = (...args: T[]) => U;
 
