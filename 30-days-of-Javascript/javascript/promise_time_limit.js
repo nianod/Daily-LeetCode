@@ -9,39 +9,39 @@
  
 
  
-var timeLimit = function(fn, t) {
+    var timeLimit = function(fn, t) {
 
-  return async function(...args) {
+    return async function(...args) {
 
-    return new Promise((delayresolve, reject) => {
+        return new Promise((delayresolve, reject) => {
 
-      const timeoutId = setTimeout(() => {
+        const timeoutId = setTimeout(() => {
 
-        clearTimeout(timeoutId);
+            clearTimeout(timeoutId);
 
-        reject("Time Limit Exceeded");
+            reject("Time Limit Exceeded");
 
-      }, t);
+        }, t);
 
-      fn(...args)
+        fn(...args)
 
-        .then((result) => {
+            .then((result) => {
 
-          clearTimeout(timeoutId);
+            clearTimeout(timeoutId);
 
-          delayresolve(result);
+            delayresolve(result);
 
-        })
+            })
 
-        .catch((error) => {
+            .catch((error) => {
 
-          clearTimeout(timeoutId);
+            clearTimeout(timeoutId);
 
-          reject(error);
+            reject(error);
 
+            });
         });
-    });
-  };
-};
+    };
+    };
 
-console.log(timeLimit((t) => new Promise(res => setTimeout(res, t)), 100)("1000"));
+    // console.log(timeLimit((t) => new Promise(res => setTimeout(res, t)), 100)("1000"));
